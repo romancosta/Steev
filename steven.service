@@ -1,0 +1,16 @@
+[Unit]
+Description=Steven Voice Assistant
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/home/admin/steven
+EnvironmentFile=/home/admin/steven/.env
+ExecStart=/home/admin/steven/venv/bin/python /home/admin/steven/main.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

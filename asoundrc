@@ -1,0 +1,31 @@
+# ~/.asoundrc — pin USB mic + speaker by NAME (card indices shift across boots)
+#
+# 1. Run identify_audio_devices.sh with both devices plugged in.
+# 2. Replace Device and UACDemoV10 below with the names shown
+#    after "card N:" (the token before the "[", e.g. "Device").
+# 3. Copy this file to /home/admin/.asoundrc
+
+pcm.mic {
+    type plug
+    slave {
+        pcm "hw:CARD=Device,DEV=0"
+    }
+}
+
+pcm.speaker {
+    type plug
+    slave {
+        pcm "hw:CARD=UACDemoV10,DEV=0"
+    }
+}
+
+pcm.!default {
+    type asym
+    playback.pcm "speaker"
+    capture.pcm "mic"
+}
+
+ctl.!default {
+    type hw
+    card UACDemoV10
+}
